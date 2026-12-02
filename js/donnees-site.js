@@ -45,8 +45,8 @@ window.RD = {
       page: 'reportage-cyclo-cross-gourin-2026.html',
       categorie: 'sport',
       surtitre: 'Reportage · Novembre 2026',
-      titre: 'GOURIN 2026',
-      sousTitre: 'Championnat du Morbihan de cyclo-cross',
+      titre: 'CHAMPIONNAT DU MORBIHAN',
+      sousTitre: 'Cyclo-cross · Gourin',
       texte: 'Reportage photographique réalisé lors du Championnat du Morbihan de cyclo-cross à Gourin, en novembre 2026.',
       couverture: 'cyclo-cross-gourin-03'
     },

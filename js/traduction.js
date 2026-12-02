@@ -121,8 +121,8 @@
     'Reportage': 'Story',
     'Séance': 'Session',
     'Grossesse': 'Maternity',
-    'GOURIN 2026': 'GOURIN 2026',
-    'Championnat du Morbihan de cyclo-cross': 'Morbihan Cyclo-cross Championship',
+    'CHAMPIONNAT DU MORBIHAN': 'MORBIHAN CHAMPIONSHIP',
+    'Cyclo-cross · Gourin': 'Cyclo-cross · Gourin',
     'Reportage photographique réalisé lors du Championnat du Morbihan de cyclo-cross à Gourin, en novembre 2026.':
       'Photo report from the Morbihan Cyclo-cross Championship in Gourin, November 2026.',
     "Coureur en maillot vert portant son vélo à l'épaule pour franchir les planches, devant le public": "Rider in a green jersey shouldering his bike over the wooden planks, in front of the crowd",
