@@ -95,8 +95,8 @@ body{margin:0}
 .sv.dark .sv-m{aspect-ratio:16/9}
 
 /* Carte cadeau */
-.gc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:center;padding:clamp(56px,7vw,104px) 0;border-bottom:1px solid #D8D3C9;scroll-margin-top:80px}
-.gc-v{grid-column:1/7;display:flex;justify-content:center;padding:clamp(24px,4vw,56px);background:#EDE8DE}
+.gc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:start;padding:clamp(56px,7vw,104px) 0;border-bottom:1px solid #D8D3C9;scroll-margin-top:80px}
+.gc-v{grid-column:1/7;position:sticky;top:96px;display:flex;justify-content:center;padding:clamp(24px,4vw,56px);background:#EDE8DE}
 .gc-card{position:relative;overflow:hidden;width:100%;max-width:460px;aspect-ratio:85/54;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.6vw,32px);background:#14241C;color:#E9E1CF;box-shadow:0 24px 48px -24px rgba(20,36,28,.6);transform:rotate(-3deg)}
 .gc-card::before{content:'';position:absolute;inset:8px;border:1px solid #C8A96A;pointer-events:none}
 .gc-iris{position:absolute;right:-14%;top:50%;width:62%;transform:translateY(-50%);fill:none;stroke:#C8A96A;stroke-width:.8;opacity:.28;pointer-events:none}
@@ -119,7 +119,7 @@ body{margin:0}
 .gc-f b{font-weight:500;font-size:15px;color:#151514}
 .gc-p{flex:none;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-size:24px;line-height:1;color:#151514}
 .gc-note{margin:0;font-size:13px;line-height:1.5;color:#5F5B54}
-@media (max-width:900px){.gc-v,.gc-i{grid-column:1/-1}}
+@media (max-width:900px){.gc-v,.gc-i{grid-column:1/-1}.gc-v{position:static}}
 
 /* Options et suppléments */
 .opt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;padding:clamp(56px,7vw,104px) 0;border-bottom:1px solid #D8D3C9;scroll-margin-top:80px}
