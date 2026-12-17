@@ -94,6 +94,43 @@ body{margin:0}
 .ps-main{position:relative;z-index:0;overflow-x:clip}
 .sv.dark .sv-m{aspect-ratio:16/9}
 
+/* Carte cadeau */
+.gc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:center;padding:clamp(56px,7vw,104px) 0;border-bottom:1px solid #D8D3C9;scroll-margin-top:80px}
+.gc-v{grid-column:1/7;display:flex;justify-content:center;padding:clamp(24px,4vw,56px);background:#EDE8DE}
+.gc-card{position:relative;overflow:hidden;width:100%;max-width:460px;aspect-ratio:85/54;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.6vw,32px);background:#14241C;color:#E9E1CF;box-shadow:0 24px 48px -24px rgba(20,36,28,.6);transform:rotate(-3deg)}
+.gc-card::before{content:'';position:absolute;inset:8px;border:1px solid #C8A96A;pointer-events:none}
+.gc-iris{position:absolute;right:-14%;top:50%;width:62%;transform:translateY(-50%);fill:none;stroke:#C8A96A;stroke-width:.8;opacity:.28;pointer-events:none}
+.gc-card>*:not(.gc-iris){position:relative}
+.gc-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C8A96A}
+.gc-card-t{margin:0;display:flex;flex-direction:column;gap:6px}
+.gc-card-t b{font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-weight:400;font-size:clamp(30px,3.2vw,44px);line-height:1;color:#C8A96A}
+.gc-card-t span{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E9E1CF}
+.gc-card-b{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:14px;border-top:1px solid #C8A96A;font-size:13px;color:#E9E1CF}
+.gc-card-b span:last-child{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C8A96A}
+.gc-i{grid-column:8/13;display:flex;flex-direction:column;gap:16px}
+.gc-pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid #D8D3C9}
+.gc-pts li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #D8D3C9;font-size:15px;line-height:1.5;color:#3E3B36}
+.gc-pts li::before{content:'';flex:none;width:6px;height:6px;margin-top:9px;background:#151514}
+.gc-tar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.gc-h{margin:0 0 8px;font-family:'Geist Mono',ui-monospace,monospace;font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5F5B54}
+.gc-list{margin:0;padding:0;list-style:none;border-top:1px solid #151514}
+.gc-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #D8D3C9}
+.gc-f{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.4;color:#5F5B54}
+.gc-f b{font-weight:500;font-size:15px;color:#151514}
+.gc-p{flex:none;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-size:24px;line-height:1;color:#151514}
+.gc-note{margin:0;font-size:13px;line-height:1.5;color:#5F5B54}
+@media (max-width:900px){.gc-v,.gc-i{grid-column:1/-1}}
+
+/* Options et suppléments */
+.opt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;padding:clamp(56px,7vw,104px) 0;border-bottom:1px solid #D8D3C9;scroll-margin-top:80px}
+.opt-h{grid-column:1/5;display:flex;flex-direction:column;gap:12px}
+.opt-b{grid-column:6/13;display:flex;flex-direction:column;gap:14px}
+.opt-list{margin:0;padding:0;list-style:none;border-top:1px solid #151514}
+.opt-list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid #D8D3C9;font-size:15px;line-height:1.45;color:#3E3B36}
+.opt-list li span:last-child{flex:none;text-align:right;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-size:22px;line-height:1.1;color:#151514}
+.opt-list small{display:block;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:#5F5B54}
+@media (max-width:900px){.opt-h,.opt-b{grid-column:1/-1}}
+
 /* Déroulé */
 .steps-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:12px;align-items:end;padding:clamp(72px,8vw,120px) 0 20px;margin-bottom:clamp(28px,3vw,40px);border-bottom:1px solid #151514}
 .steps-h-l{grid-column:1/8}
@@ -131,7 +168,7 @@ body{margin:0}
 <ul class="ps-facts">
 <li><span>Basé à</span><span>Gourin, Bretagne, France</span></li>
 <li><span>Déplacements</span><span>Partout en France, avec frais de déplacement</span></li>
-<li><span>Tarifs</span><span>Sur devis personnalisé</span></li>
+<li><span>Tarifs</span><span>Formules ou devis personnalisé</span></li>
 </ul>
 </div>
 </header>
@@ -140,6 +177,7 @@ body{margin:0}
 <sc-for list="{{ services }}" as="s" hint-placeholder-count="9">
 <li><a href="{{ s.anchor }}"><span>{{ s.num }}</span>{{ s.titre }}</a></li>
 </sc-for>
+<li><a href="#p-carte-cadeau"><span>{{ giftNum }}</span>Carte cadeau</a></li>
 </ul>
 
 <div class="svl" onContextMenu="{{ guardMenu }}">
@@ -161,6 +199,89 @@ body{margin:0}
 </section>
 </sc-for>
 </div>
+
+<section class="gc" id="p-carte-cadeau" aria-labelledby="ph-carte-cadeau">
+<div class="gc-v" aria-hidden="true">
+<div class="gc-card">
+<svg class="gc-iris" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M50.0 34.0L63.9 42.0L63.9 58.0L50.0 66.0L36.1 58.0L36.1 42.0ZM50.0 34.0L94.9 59.9M63.9 42.0L63.9 93.9M63.9 58.0L18.9 83.9M50.0 66.0L5.1 40.1M36.1 58.0L36.1 6.1M36.1 42.0L81.1 16.1"/></svg>
+<div class="gc-card-top"><span>Une séance photo à offrir</span><span>N° ——</span></div>
+<p class="gc-card-t"><b>Carte cadeau</b><span>À valoir sur mes prestations photo</span></p>
+<div class="gc-card-b"><span>Raphaël Doucet Photographie</span><span>Gourin · Bretagne</span></div>
+</div>
+</div>
+<div class="gc-i">
+<span class="sv-n">{{ giftNum }}</span>
+<h2 class="sv-t" id="ph-carte-cadeau">Carte cadeau</h2>
+<p class="sv-d">Offrez un souvenir qui dure : une séance portrait, en couple, de grossesse ou avec son animal. La personne choisit ensuite la date avec moi.</p>
+<div class="gc-tar">
+<div class="gc-col">
+<h3 class="gc-h">Portrait</h3>
+<ul class="gc-list">
+<li><span class="gc-f"><b>Essentielle</b><span>45 min · 10 photos HD</span></span><span class="gc-p">60 €</span></li>
+<li><span class="gc-f"><b>Confort</b><span>1 h · 20 photos HD</span></span><span class="gc-p">90 €</span></li>
+<li><span class="gc-f"><b>Premium</b><span>1 h 30 · 30 photos HD</span></span><span class="gc-p">115 €</span></li>
+</ul>
+</div>
+<div class="gc-col">
+<h3 class="gc-h">Couple</h3>
+<ul class="gc-list">
+<li><span class="gc-f"><b>Essentielle</b><span>45 min · 12 photos HD</span></span><span class="gc-p">75 €</span></li>
+<li><span class="gc-f"><b>Confort</b><span>1 h · 25 photos HD</span></span><span class="gc-p">110 €</span></li>
+<li><span class="gc-f"><b>Premium</b><span>1 h 30 · 40 photos HD</span></span><span class="gc-p">140 €</span></li>
+</ul>
+</div>
+<div class="gc-col">
+<h3 class="gc-h">Grossesse</h3>
+<ul class="gc-list">
+<li><span class="gc-f"><b>Essentielle</b><span>45 min · 12 photos HD</span></span><span class="gc-p">80 €</span></li>
+<li><span class="gc-f"><b>Confort</b><span>1 h · 25 photos HD</span></span><span class="gc-p">115 €</span></li>
+<li><span class="gc-f"><b>Premium</b><span>1 h 30 · 35 photos HD · 2 tenues</span></span><span class="gc-p">150 €</span></li>
+</ul>
+</div>
+<div class="gc-col">
+<h3 class="gc-h">Animalier</h3>
+<ul class="gc-list">
+<li><span class="gc-f"><b>Essentielle</b><span>45 min · 10 photos HD</span></span><span class="gc-p">60 €</span></li>
+<li><span class="gc-f"><b>Confort</b><span>1 h · 20 photos HD</span></span><span class="gc-p">90 €</span></li>
+<li><span class="gc-f"><b>Premium</b><span>1 h 30 · 30 photos HD avec le maître</span></span><span class="gc-p">120 €</span></li>
+</ul>
+</div>
+</div>
+<p class="gc-note">Pour une autre prestation, la carte peut porter un montant libre. Déplacement et options : voir ci-dessous.</p>
+<p class="gc-note">Séance grossesse : les tenues sont à prévoir par vos soins, aucune tenue n’est prêtée.</p>
+<ul class="gc-pts">
+<li>Une formule au choix ou un montant libre</li>
+<li>Personnalisée au prénom de la personne</li>
+<li>Remise en main propre ou envoyée par email</li>
+<li>Valable 12 mois à partir de l’achat</li>
+<li>Formule supérieure possible en réglant la différence</li>
+</ul>
+<p class="sv-for"><b>Pour</b>Noël, anniversaires, naissance, fête des mères ou des pères</p>
+<div class="sv-acts">
+<a class="sv-btn" href="contact.html" onClick="{{ pickGift }}">Commander une carte cadeau <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+
+<section class="opt" id="p-options" aria-labelledby="ph-options">
+<div class="opt-h">
+<span class="sv-n">Tarifs</span>
+<h2 class="sv-t" id="ph-options">Options et suppléments</h2>
+</div>
+<div class="opt-b">
+<ul class="opt-list">
+<li><span>Déplacement</span><span>Offert jusqu’à 20 km de Gourin<small>puis 0,40 € / km</small></span></li>
+<li><span>Photo HD supplémentaire</span><span>5 €</span></li>
+<li><span>Heure supplémentaire (séance)</span><span>60 €</span></li>
+<li><span>Heure supplémentaire (événement)</span><span>50 €</span></li>
+<li><span>Livraison express en 48 h</span><span>+20 €</span></li>
+<li><span>Usage commercial imprimé</span><span>+30 %<small>ou sur devis</small></span></li>
+</ul>
+<p class="gc-note">TVA non applicable, art. 293 B du CGI.</p>
+</div>
+</section>
+
+
 
 <div class="steps-h">
 <div class="steps-h-l">
@@ -243,6 +364,8 @@ class Component extends DCLogic {
     });
     return {
       services: services,
+      giftNum: pad(SERVICES.length + 1),
+      pickGift: () => { try { localStorage.setItem('rd-devis', 'carte-cadeau'); } catch (e) {} },
       guardMenu: (e) => { if (e && e.target && e.target.tagName === 'IMG') e.preventDefault(); }
     };
   }

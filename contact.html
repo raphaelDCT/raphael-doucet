@@ -124,7 +124,7 @@ body{margin:0}
 <fieldset class="ct-f">
 <legend class="ct-fl">Type de prestation</legend>
 <div class="ct-chips" style="margin-top: 8px">
-<sc-for list="{{ types }}" as="t" hint-placeholder-count="10">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="11">
 <button type="button" class="{{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}</button>
 </sc-for>
 </div>
@@ -181,9 +181,9 @@ body{margin:0}
    arrivent sur l'adresse email du compte Web3Forms qui l'a créée. */
 const CLE_WEB3FORMS = '88ded270-553b-4147-8215-256c4a559abb';
 const DELAI_ENVOI_MS = 20000;
-const TYPES = ['Photographie sportive', 'Portrait', 'Grossesse', 'Portrait animalier', 'Événementiel', 'Paysage & patrimoine', 'Photographie de lieux', 'Prestations pour professionnels', 'Vidéo', 'Autre'];
+const TYPES = ['Photographie sportive', 'Portrait', 'Grossesse', 'Portrait animalier', 'Événementiel', 'Paysage & patrimoine', 'Photographie de lieux', 'Prestations pour professionnels', 'Vidéo', 'Carte cadeau', 'Autre'];
 /* Présélection depuis la page Prestations (clé rd-devis) ou un ancien lien ?categorie= */
-const KEYS = { sport: 'Photographie sportive', portrait: 'Portrait', grossesse: 'Grossesse', animalier: 'Portrait animalier', evenementiel: 'Événementiel', 'paysage-patrimoine': 'Paysage & patrimoine', lieux: 'Photographie de lieux', professionnels: 'Prestations pour professionnels', video: 'Vidéo' };
+const KEYS = { sport: 'Photographie sportive', portrait: 'Portrait', grossesse: 'Grossesse', animalier: 'Portrait animalier', evenementiel: 'Événementiel', 'paysage-patrimoine': 'Paysage & patrimoine', lieux: 'Photographie de lieux', professionnels: 'Prestations pour professionnels', video: 'Vidéo', 'carte-cadeau': 'Carte cadeau' };
 function presetType() {
   let k = '';
   try { k = new URLSearchParams(window.location.search).get('categorie') || ''; } catch (e) {}
