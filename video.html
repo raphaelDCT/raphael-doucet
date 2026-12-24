@@ -49,6 +49,7 @@ body{margin:0}
 @media (max-width:900px){.vd-head-l,.vd-head-r{grid-column:1/-1}}
 
 /* Lecteur / miniature */
+.vbox-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#151514}
 .vbox{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#1E1D1B;color:#F4F1EA;text-decoration:none}
 .vbox img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .5s}
 a.vbox:hover img{transform:scale(1.025);filter:brightness(.85)}
@@ -181,6 +182,9 @@ a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
 <sc-for list="{{ s.items }}" as="v" hint-placeholder-count="2">
 <figure class="vcard">
 <div class="vcard-m">
+<sc-if value="{{ v.isFile }}" hint-placeholder-val="{{ false }}">
+<div class="{{ v.boxCls }}"><video class="vbox-v" src="{{ v.fichier }}" poster="{{ v.miniature }}" controls preload="none" playsinline aria-label="{{ v.titre }}"></video></div>
+</sc-if>
 <sc-if value="{{ v.hasLink }}" hint-placeholder-val="{{ false }}">
 <a class="{{ v.boxCls }}" href="{{ v.lien }}" target="_blank" rel="noopener" aria-label="{{ v.linkLabel }}">
 <sc-if value="{{ v.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ v.miniature }}" alt="" loading="lazy" decoding="async" draggable="false"></sc-if>
@@ -252,6 +256,16 @@ class Component extends DCLogic {
     const LOCAL = [
       {
         type: 'reportage',
+        titre: 'Tempête Diane',
+        fichier: 'videos/reel-tempete.mp4',
+        lien: 'reel-tempete-diane',
+        miniature: 'images/reel-tempete.jpg',
+        lieu: 'Finistère',
+        date: 'décembre 2026',
+        description: 'Une journée de tournage sur la côte finistérienne, entre la Pointe du Raz et Saint-Guénolé, pendant le passage de la tempête Diane.'
+      },
+      {
+        type: 'reportage',
         titre: 'PENMARC’H — Entre terre et mer',
         lien: 'https://www.youtube.com/watch?v=DvK7h65NSDw',
         miniature: 'images/video-penmarch-miniature.jpg',
@@ -274,7 +288,7 @@ class Component extends DCLogic {
       const items = list.length ? list.map((v) => {
         const v916 = vert || v.format === 'vertical';
         return {
-          hasLink: true, noLink: false, lien: v.lien, titre: v.titre,
+          hasLink: !v.fichier, isFile: !!v.fichier, fichier: v.fichier || '', noLink: false, lien: v.lien, titre: v.titre,
           miniature: v.miniature || '', hasThumb: !!v.miniature, noThumb: !v.miniature,
           duree: v.duree || '', hasDur: !!v.duree,
           description: v.description || '', hasDesc: !!v.description,
