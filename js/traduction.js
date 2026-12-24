@@ -380,6 +380,14 @@
     "Formule supérieure possible en réglant la différence": "Upgrade to a bigger package by paying the difference",
     "Noël, anniversaires, naissance, fête des mères ou des pères": "Christmas, birthdays, a new baby, Mother's or Father's Day",
     "Commander une carte cadeau": "Order a gift card",
+    "Lire le film": "Play the film",
+    "À la une": "Featured",
+    "Films de territoire": "Films of place",
+    "La Bretagne, ses côtes et ses saisons, filmées au plus près des éléments.": "Brittany, its coastline and its seasons, filmed up close to the elements.",
+    "Court métrage · 16:9": "Short film · 16:9",
+    "Voir les prestations vidéo": "See video services",
+    "Les vidéos YouTube se chargent seulement quand vous cliquez sur « Lire ».": "YouTube videos only load when you click “Play”.",
+    "Les vidéos sont hébergées sur YouTube. Rien n’est chargé depuis YouTube tant que vous ne cliquez pas sur « Lire » : la vidéo s’ouvre alors sur la page, en mode confidentialité renforcée (youtube-nocookie.com), et la politique de confidentialité de YouTube s’applique.": "Videos are hosted on YouTube. Nothing is loaded from YouTube until you click “Play”: the video then opens on the page in privacy-enhanced mode (youtube-nocookie.com), and YouTube’s privacy policy applies.",
     "Tempête Diane": "Storm Diane",
     "Finistère · décembre 2026": "Finistère · December 2026",
     "Une journée de tournage sur la côte finistérienne, entre la Pointe du Raz et Saint-Guénolé, pendant le passage de la tempête Diane.": "A day of filming on the Finistère coast, between Pointe du Raz and Saint-Guénolé, as Storm Diane swept through.",
@@ -519,6 +527,7 @@
     if ((m = /^Afficher en grand : (.+)$/.exec(s))) return 'View larger: ' + tr(m[1]);
     if ((m = /^Voir la vidéo « (.+) » \(nouvel onglet\)$/.exec(s))) return 'Watch “' + tr(m[1]) + '” (opens in a new tab)';
     if ((m = /^Miniature de la vidéo « (.+) »$/.exec(s))) return 'Thumbnail of “' + tr(m[1]) + '”';
+    if ((m = /^Lire la vidéo « (.+) »$/.exec(s))) return 'Play “' + tr(m[1]) + '”';
     return null;
   }
 

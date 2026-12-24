@@ -64,6 +64,32 @@ a.vbox:hover .vplay-i{transform:scale(1.08)}
 .vdur{position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#F4F1EA;background:rgba(21,21,20,.7);padding:4px 8px}
 a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
 
+/* À la une */
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.6vw,40px);row-gap:24px;align-items:center;padding:clamp(16px,2.4vw,32px);background:#151514;color:#F4F1EA}
+.feat-m{grid-column:1/9}
+.feat-i{grid-column:9/13;display:flex;flex-direction:column;gap:16px;padding:clamp(4px,1vw,12px) clamp(0px,1vw,12px) clamp(4px,1vw,12px) 0}
+.feat .vd-k{color:#B9B3A8;flex-wrap:wrap}
+.feat .vd-k b{color:#C8A96A}
+.feat-t{margin:0;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1}
+.feat-d{margin:0;font-size:15px;line-height:1.65;color:#DCD6CB;text-wrap:pretty}
+.feat .vcard-g{border-top-color:#3E3B36;color:#B9B3A8}
+.feat .vcard-gl{color:#F4F1EA}
+.feat-a{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:48px;padding:0 22px;background:#F4F1EA;color:#151514;text-decoration:none;font-size:15px;transition:background .3s}
+.feat-a:hover{background:#D8D3C9}
+.feat-a:focus-visible{outline:2px solid #F4F1EA;outline-offset:3px}
+.feat-l{font-size:14px;color:#B9B3A8;text-decoration:underline;text-underline-offset:3px}
+.feat-l:hover{color:#F4F1EA}
+.feat .vbox{background:#0E0E0D}
+@media (max-width:900px){.feat-m,.feat-i{grid-column:1/-1}}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.vbox{padding:0;border:0;font:inherit;cursor:pointer;text-align:left}
+button.vbox:hover img{transform:scale(1.025);filter:brightness(.85)}
+button.vbox:hover .vplay-i{transform:scale(1.08)}
+button.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
+.feat button.vbox:focus-visible{outline-color:#F4F1EA}
+@media (max-width:640px){.vbox.big .vplay-i{width:52px;height:52px}}
+.vfoot{margin:14px 0 0;font-size:13px;line-height:1.5;color:#8E887E}
+
 /* Showreel */
 .reel{display:flex;flex-direction:column;gap:18px}
 .reel-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:4px}
@@ -117,6 +143,9 @@ a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
 .vcta-t{margin:0;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-weight:400;font-size:clamp(32px,3.4vw,52px);line-height:1}
 .vcta-a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:#F4F1EA;color:#151514;text-decoration:none;font-size:15px;transition:background .3s}
 .vcta-a:hover{background:#D8D3C9}
+.vcta-b{display:flex;flex-wrap:wrap;gap:12px}
+.vcta-o{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:1px solid #5F5B54;color:#F4F1EA;text-decoration:none;font-size:15px;transition:border-color .3s}
+.vcta-o:hover{border-color:#F4F1EA}
 .vcta-a:focus-visible{outline:2px solid #F4F1EA;outline-offset:3px}
 </style>
 </helmet>
@@ -137,6 +166,30 @@ a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
 <p class="vd-lede">Reportages, sport, portraits et contenus pour les réseaux : la même attention à la lumière et au moment juste, en images animées.</p>
 </div>
 </header>
+
+<!-- À la une : la vidéo la plus récente -->
+<sc-if value="{{ hasFeat }}" hint-placeholder-val="{{ true }}">
+<section class="feat" aria-labelledby="feat-t">
+<div class="feat-m">
+<sc-if value="{{ feat.isPlaying }}" hint-placeholder-val="{{ false }}">
+<div class="vbox big"><iframe src="{{ feat.embed }}" title="{{ feat.titre }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>
+</sc-if>
+<sc-if value="{{ feat.canPlay }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="vbox big" onClick="{{ feat.play }}" aria-label="{{ feat.playLabel }}">
+<img src="{{ feat.miniature }}" alt="" decoding="async" draggable="false">
+<span class="vplay"><span class="vplay-i"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg></span>Lire le film</span>
+</button>
+</sc-if>
+</div>
+<div class="feat-i">
+<span class="vd-k"><b>À la une</b>{{ feat.kicker }}</span>
+<h2 class="feat-t" id="feat-t">{{ feat.titre }}</h2>
+<sc-if value="{{ feat.hasDesc }}" hint-placeholder-val="{{ true }}"><p class="feat-d">{{ feat.description }}</p></sc-if>
+<sc-if value="{{ feat.hasGear }}" hint-placeholder-val="{{ false }}"><span class="vcard-g"><span class="vcard-gl">Matériel</span>{{ feat.materiel }}</span></sc-if>
+<a class="feat-l" href="{{ feat.lien }}" target="_blank" rel="noopener">Voir sur {{ feat.plateforme }} <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+</sc-if>
 
 <!-- Showreel (affiché seulement quand il existe) -->
 <sc-if value="{{ reel.hasLink }}" hint-placeholder-val="{{ false }}">
@@ -182,10 +235,21 @@ a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
 <sc-for list="{{ s.items }}" as="v" hint-placeholder-count="2">
 <figure class="vcard">
 <div class="vcard-m">
+<sc-if value="{{ v.isPlaying }}" hint-placeholder-val="{{ false }}">
+<div class="{{ v.boxCls }}"><iframe src="{{ v.embed }}" title="{{ v.titre }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe></div>
+</sc-if>
+<sc-if value="{{ v.canPlay }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="{{ v.boxCls }}" onClick="{{ v.play }}" aria-label="{{ v.playLabel }}">
+<sc-if value="{{ v.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ v.miniature }}" alt="" loading="lazy" decoding="async" draggable="false"></sc-if>
+<sc-if value="{{ v.noThumb }}" hint-placeholder-val="{{ true }}"><span class="vbox-ph"><span class="vbox-ph-k">Miniature à importer</span></span></sc-if>
+<span class="vplay"><span class="vplay-i"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg></span>Lire</span>
+<sc-if value="{{ v.hasDur }}" hint-placeholder-val="{{ false }}"><span class="vdur">{{ v.duree }}</span></sc-if>
+</button>
+</sc-if>
 <sc-if value="{{ v.isFile }}" hint-placeholder-val="{{ false }}">
 <div class="{{ v.boxCls }}"><video class="vbox-v" src="{{ v.fichier }}" poster="{{ v.miniature }}" controls preload="none" playsinline aria-label="{{ v.titre }}"></video></div>
 </sc-if>
-<sc-if value="{{ v.hasLink }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ v.extOnly }}" hint-placeholder-val="{{ false }}">
 <a class="{{ v.boxCls }}" href="{{ v.lien }}" target="_blank" rel="noopener" aria-label="{{ v.linkLabel }}">
 <sc-if value="{{ v.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ v.miniature }}" alt="" loading="lazy" decoding="async" draggable="false"></sc-if>
 <sc-if value="{{ v.noThumb }}" hint-placeholder-val="{{ true }}"><span class="vbox-ph"><span class="vbox-ph-k">Miniature à importer</span></span></sc-if>
@@ -210,6 +274,8 @@ a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
 </section>
 </sc-for>
 
+<sc-if value="{{ hasYt }}" hint-placeholder-val="{{ true }}"><p class="vfoot">Les vidéos YouTube se chargent seulement quand vous cliquez sur « Lire ».</p></sc-if>
+
 <!-- Formats -->
 <section class="vsec" aria-labelledby="formats">
 <div class="vsec-h">
@@ -230,7 +296,10 @@ a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
 <!-- Appel -->
 <div class="vcta">
 <p class="vcta-t">Un projet vidéo ?</p>
+<div class="vcta-b">
+<a class="vcta-o" href="prestations.html#p-video">Voir les prestations vidéo</a>
 <a class="vcta-a" href="contact.html">Me contacter</a>
+</div>
 </div>
 
 </div>
@@ -244,18 +313,27 @@ a.vbox:focus-visible{outline:2px solid #151514;outline-offset:4px}
    type : 'showreel' | 'reportage' | 'sport' | 'portrait' | 'reseaux'   ·   format : 'vertical' pour du 9:16.
    Tant qu'une catégorie n'a pas de vidéo, elle affiche deux emplacements « Vidéo à ajouter ». */
 const SECTIONS = [
+  { id: 'territoire', titre: 'Films de territoire', intro: 'La Bretagne, ses côtes et ses saisons, filmées au plus près des éléments.', hint: 'Court métrage · 16:9' },
   { id: 'reportage', titre: 'Reportage & événementiel', intro: 'Festivals, fêtes locales et manifestations, racontés de l’installation au dernier rappel.', hint: 'Aftermovie ou reportage · 16:9' },
   { id: 'sport', titre: 'Sport', intro: 'L’intensité du match ou de la course, au plus près de l’action et des athlètes.', hint: 'Temps forts d’une compétition · 16:9' },
   { id: 'portrait', titre: 'Portrait & entreprise', intro: 'Faire connaître une personne, un club ou un savoir-faire, avec sa propre voix.', hint: 'Interview ou présentation · 16:9' },
   { id: 'reseaux', titre: 'Réseaux sociaux', intro: 'Des formats courts et verticaux, pensés pour être vus jusqu’au bout.', hint: 'Format vertical · 9:16', vertical: true }
 ];
+/* Identifiant YouTube d'un lien (watch, youtu.be, shorts), sinon '' */
+function ytId(l) {
+  const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(l || '');
+  return m ? m[1] : '';
+}
 class Component extends DCLogic {
   renderVals() {
     const D = window.RD || {};
+    const st = this.state || {};
+    const playing = st.playing || '';
+    const embed = (id) => 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
     /* Vidéos déjà publiées */
     const LOCAL = [
       {
-        type: 'reportage',
+        type: 'territoire',
         titre: 'Tempête Diane',
         lien: 'https://www.youtube.com/watch?v=AA5hUvqYTx0',
         miniature: 'images/reel-tempete.jpg',
@@ -264,7 +342,7 @@ class Component extends DCLogic {
         description: 'Une journée de tournage sur la côte finistérienne, entre la Pointe du Raz et Saint-Guénolé, pendant le passage de la tempête Diane.'
       },
       {
-        type: 'reportage',
+        type: 'territoire',
         titre: 'PENMARC’H — Entre terre et mer',
         lien: 'https://www.youtube.com/watch?v=DvK7h65NSDw',
         miniature: 'images/video-penmarch-miniature.jpg',
@@ -275,18 +353,40 @@ class Component extends DCLogic {
     ];
     const extra = (D.videos || []).filter((v) => v && v.titre && v.lien && !LOCAL.some((l) => l.lien === v.lien));
     const all = LOCAL.concat(extra);
+    /* À la une : la première vidéo (la plus récente) ; elle n'est pas répétée plus bas */
+    const f = all.find((v) => v.type !== 'showreel');
+    const featId = f ? ytId(f.lien) : '';
+    const feat = f ? {
+      titre: f.titre, lien: f.lien, miniature: f.miniature || '',
+      description: f.description || '', hasDesc: !!f.description,
+      materiel: f.materiel || '', hasGear: !!f.materiel,
+      kicker: [f.lieu, f.date].filter(Boolean).join(' · '),
+      plateforme: /youtu/.test(f.lien) ? 'YouTube' : (/vimeo\.com/.test(f.lien) ? 'Vimeo' : 'la plateforme'),
+      embed: featId ? embed(featId) : '',
+      isPlaying: !!featId && playing === 'feat', canPlay: !!featId && playing !== 'feat',
+      playLabel: 'Lire la vidéo « ' + f.titre + ' »',
+      play: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ playing: 'feat' }); }
+    } : {};
+    const rest = all.filter((v) => v !== f);
     const pad = (n) => String(n).padStart(2, '0');
     const plat = (l) => /vimeo\.com/.test(l) ? 'Vimeo' : (/youtu/.test(l) ? 'YouTube' : (/instagram\.com/.test(l) ? 'Instagram' : 'Lire'));
     const r = all.find((v) => v.type === 'showreel');
     const reel = r
       ? { hasLink: true, noLink: false, lien: r.lien, miniature: r.miniature || '', hasThumb: !!r.miniature, noThumb: !r.miniature, duree: r.duree || '', hasDur: !!r.duree }
       : { hasLink: false, noLink: true, hasThumb: false, noThumb: true, hasDur: false };
-    const sections = SECTIONS.filter((s) => all.some((v) => v.type === s.id)).map((s, i) => {
+    const sections = SECTIONS.filter((s) => rest.some((v) => v.type === s.id)).map((s, i) => {
       const vert = !!s.vertical;
-      const list = all.filter((v) => v.type === s.id);
-      const items = list.length ? list.map((v) => {
+      const list = rest.filter((v) => v.type === s.id);
+      const items = list.length ? list.map((v, k) => {
         const v916 = vert || v.format === 'vertical';
+        const id = v.fichier ? '' : ytId(v.lien);
+        const key = s.id + '-' + k;
         return {
+          embed: id ? embed(id) : '',
+          isPlaying: !!id && playing === key, canPlay: !!id && playing !== key,
+          extOnly: !v.fichier && !id,
+          playLabel: 'Lire la vidéo « ' + v.titre + ' »',
+          play: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ playing: key }); },
           hasLink: !v.fichier, isFile: !!v.fichier, fichier: v.fichier || '', noLink: false, lien: v.lien, titre: v.titre,
           miniature: v.miniature || '', hasThumb: !!v.miniature, noThumb: !v.miniature,
           duree: v.duree || '', hasDur: !!v.duree,
@@ -307,7 +407,7 @@ class Component extends DCLogic {
         gridCls: vert ? 'vgrid vert' : (list.length === 1 ? 'vgrid one' : 'vgrid'), items: items
       };
     });
-    return { reel: reel, sections: sections, hasToc: sections.length > 1, nFormats: pad(sections.length + 1), year: new Date().getFullYear() };
+    return { feat: feat, hasFeat: !!f, hasYt: all.some((v) => !!ytId(v.lien)), reel: reel, sections: sections, hasToc: sections.length > 1, nFormats: pad(sections.length + 1), year: new Date().getFullYear() };
   }
 }
 </script>
