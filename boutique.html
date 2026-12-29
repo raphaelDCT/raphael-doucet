@@ -220,6 +220,20 @@ body{margin:0}
 .bq-prep-t em{color:#5F5B54}
 .bq-prep-c p{margin:0;font-size:16px;line-height:1.55;color:#3E3B36}
 .bq-prep-c .pm-a{margin-top:6px}
+/* Animation de la page en préparation */
+.bq-flou{animation:bqRespire 18s ease-in-out infinite alternate;transform-origin:50% 30%}
+@keyframes bqRespire{0%{transform:scale(1) translateY(0);filter:blur(14px)}50%{filter:blur(18px)}100%{transform:scale(1.045) translateY(-14px);filter:blur(13px)}}
+.bq-prep-c{animation:bqCarte .9s cubic-bezier(.2,.7,.2,1) both}
+.bq-prep-c>*{animation:bqMonte .8s cubic-bezier(.2,.7,.2,1) both}
+.bq-prep-c>:nth-child(1){animation-delay:.25s}.bq-prep-c>:nth-child(2){animation-delay:.38s}.bq-prep-c>:nth-child(3){animation-delay:.52s}.bq-prep-c>:nth-child(4){animation-delay:.64s}.bq-prep-c>:nth-child(5){animation-delay:.76s}.bq-prep-c>:nth-child(6){animation-delay:.9s}
+@keyframes bqCarte{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes bqMonte{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bq-prog{position:relative;display:block;width:100%;height:1px;background:#D8D3C9;overflow:hidden}
+.bq-prog::after{content:'';position:absolute;top:0;left:0;height:100%;width:38%;background:#151514;animation:bqProg 2.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes bqProg{0%{transform:translateX(-100%)}100%{transform:translateX(265%)}}
+.bq-prep-t em{display:inline-block;animation:bqEncre 4s ease-in-out 1.2s infinite}
+@keyframes bqEncre{0%,100%{color:#5F5B54}50%{color:#151514}}
+@media (prefers-reduced-motion:reduce){.bq-flou,.bq-prep-c,.bq-prep-c>*,.bq-prog::after,.bq-prep-t em{animation:none}}
 .cartb{position:fixed;z-index:45;top:78px;right:clamp(12px,3vw,40px);display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px;border:1px solid #151514;background:#F4F1EA;color:#151514;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(21,21,20,.12);transition:background .25s,color .25s}
 .cartb:hover{background:#151514;color:#F4F1EA}
 .cartb:focus-visible{outline:2px solid #151514;outline-offset:3px}
@@ -297,7 +311,7 @@ body{margin:0}
 <header class="bq-head">
 <div class="bq-head-l">
 <span class="bq-k"><b>05</b>Boutique</span>
-<h1 class="bq-t">Une fenêtre <em>sur le dehors.</em></h1>
+<h1 class="bq-t">Tirages <em>d’art.</em></h1>
 </div>
 <div class="bq-head-r">
 <p class="bq-lede">Des tirages d’art de Bretagne et d’ailleurs, pour vos murs : paysages, faune sauvage, architecture et lumières choisies. Livraison incluse en France métropolitaine.</p>
@@ -452,6 +466,7 @@ body{margin:0}
 <div class="bq-prep-c">
 <span class="bq-k"><b>05</b>Boutique</span>
 <h1 class="bq-prep-t" id="bq-prep-t">En cours de <em>préparation.</em></h1>
+<span class="bq-prog" aria-hidden="true"></span>
 <p>Les premiers tirages d’art arrivent bientôt : paysages, faune sauvage, architecture et lumières de Bretagne et d’ailleurs.</p>
 <p>Envie d’un tirage dès maintenant ? Écrivez-moi.</p>
 <a class="pm-a" href="contact.html">Me contacter <span class="as" aria-hidden="true"><i>→</i><i>→</i></span></a>
