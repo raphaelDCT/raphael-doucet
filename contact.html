@@ -124,7 +124,7 @@ body{margin:0}
 <fieldset class="ct-f">
 <legend class="ct-fl">Type de prestation</legend>
 <div class="ct-chips" style="margin-top: 8px">
-<sc-for list="{{ types }}" as="t" hint-placeholder-count="11">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="12">
 <button type="button" class="{{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}</button>
 </sc-for>
 </div>
@@ -181,17 +181,28 @@ body{margin:0}
    arrivent sur l'adresse email du compte Web3Forms qui l'a créée. */
 const CLE_WEB3FORMS = '88ded270-553b-4147-8215-256c4a559abb';
 const DELAI_ENVOI_MS = 20000;
-const TYPES = ['Photographie sportive', 'Portrait', 'Grossesse', 'Portrait animalier', 'Événementiel', 'Paysage & patrimoine', 'Photographie de lieux', 'Prestations pour professionnels', 'Vidéo', 'Carte cadeau', 'Autre'];
+const TYPES = ['Photographie sportive', 'Portrait', 'Grossesse', 'Portrait animalier', 'Événementiel', 'Paysage & patrimoine', 'Photographie de lieux', 'Prestations pour professionnels', 'Vidéo', 'Carte cadeau', 'Boutique', 'Autre'];
 /* Présélection depuis la page Prestations (clé rd-devis) ou un ancien lien ?categorie= */
-const KEYS = { sport: 'Photographie sportive', portrait: 'Portrait', grossesse: 'Grossesse', animalier: 'Portrait animalier', evenementiel: 'Événementiel', 'paysage-patrimoine': 'Paysage & patrimoine', lieux: 'Photographie de lieux', professionnels: 'Prestations pour professionnels', video: 'Vidéo', 'carte-cadeau': 'Carte cadeau' };
+const KEYS = { sport: 'Photographie sportive', portrait: 'Portrait', grossesse: 'Grossesse', animalier: 'Portrait animalier', evenementiel: 'Événementiel', 'paysage-patrimoine': 'Paysage & patrimoine', lieux: 'Photographie de lieux', professionnels: 'Prestations pour professionnels', video: 'Vidéo', 'carte-cadeau': 'Carte cadeau', boutique: 'Boutique' };
 function presetType() {
   let k = '';
   try { k = new URLSearchParams(window.location.search).get('categorie') || ''; } catch (e) {}
   try { const s = localStorage.getItem('rd-devis'); if (s) { k = k || s; localStorage.removeItem('rd-devis'); } } catch (e) {}
   return KEYS[k] || '';
 }
+/* Message pré-rempli depuis la Boutique (clé rd-boutique) */
+function presetMsg() {
+  let m = '';
+  try { m = localStorage.getItem('rd-boutique') || ''; if (m) localStorage.removeItem('rd-boutique'); } catch (e) {}
+  return m;
+}
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { mode: 'form', type: presetType(), name: '' }; }
+  constructor(props) { super(props); this.state = { mode: 'form', type: presetType(), name: '' }; this._msg = presetMsg(); }
+  componentDidMount() {
+    if (!this._msg) return;
+    const put = () => { const ta = document.querySelector('textarea[name="message"]'); if (ta && !ta.value) ta.value = this._msg; };
+    put(); setTimeout(put, 300);
+  }
   renderVals() {
     const S = (window.RD || {}).site || {};
     const email = S.email || 'raphael1doucet56@gmail.com';

@@ -32,8 +32,8 @@ body{margin:0}
 <a class="brand" href="index.html">Raphaël Doucet</a>
 <div class="nav-r">
 <nav class="nav-links" aria-label="Navigation principale">
-<sc-for list="{{ items }}" as="n" hint-placeholder-count="7">
-<a class="{{ n.cls }}" href="{{ n.href }}" aria-current="{{ n.aria }}">{{ n.label }}</a>
+<sc-for list="{{ items }}" as="n" hint-placeholder-count="8">
+<a class="{{ n.cls }}" href="{{ n.href }}" target="{{ n.target }}" rel="{{ n.rel }}" aria-current="{{ n.aria }}">{{ n.label }}</a>
 </sc-for>
 </nav>
 <div class="lang" role="group" aria-label="Langue · Language" data-no-i18n="">
@@ -54,7 +54,7 @@ body{margin:0}
 </div>
 <nav class="mm-nav" aria-label="Navigation mobile">
 <sc-for list="{{ items }}" as="n" hint-placeholder-count="5">
-<a class="{{ n.cls }}" href="{{ n.href }}" aria-current="{{ n.aria }}" onClick="{{ closeMenu }}"><span class="mm-n">{{ n.num }}</span>{{ n.label }}</a>
+<a class="{{ n.cls }}" href="{{ n.href }}" target="{{ n.target }}" rel="{{ n.rel }}" aria-current="{{ n.aria }}" onClick="{{ closeMenu }}"><span class="mm-n">{{ n.num }}</span>{{ n.label }}</a>
 </sc-for>
 </nav>
 <p class="mm-foot"><a href="{{ igHref }}" target="_blank" rel="noopener">Instagram @{{ ig }}</a></p>
@@ -62,7 +62,7 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"current": {"editor": "enum", "options": ["accueil", "portfolio", "projets", "prestations", "video", "apropos", "contact"], "default": "accueil"}, "$preview": {"width": 1440, "height": 64}}'>
+<script type="text/x-dc" data-dc-script data-props='{"current": {"editor": "enum", "options": ["accueil", "portfolio", "projets", "prestations", "video", "boutique", "apropos", "contact"], "default": "accueil"}, "$preview": {"width": 1440, "height": 64}}'>
 /* Navigation principale, commune à toutes les pages.
    « current » = rubrique active (les pages catégories et reportages → portfolio). */
 const PAGES = [
@@ -71,6 +71,7 @@ const PAGES = [
   ['projets', 'Projets', 'projets.html'],
   ['prestations', 'Prestations', 'prestations.html'],
   ['video', 'Vidéo', 'video.html'],
+  ['boutique', 'Boutique', 'boutique.html'],
   ['apropos', 'À propos', 'a-propos.html'],
   ['contact', 'Contact', 'contact.html']
 ];
@@ -91,7 +92,9 @@ class Component extends DCLogic {
     return {
       items: PAGES.map((p, i) => ({
         label: p[1], href: p[2], num: String(i).padStart(2, '0'),
-        cls: p[0] === cur ? 'on' : '', aria: p[0] === cur ? 'page' : null
+        cls: p[0] === cur ? 'on' : '', aria: p[0] === cur ? 'page' : null,
+        /* La Boutique s'ouvre dans un onglet à part */
+        target: p[0] === 'boutique' && cur !== 'boutique' ? '_blank' : null, rel: p[0] === 'boutique' && cur !== 'boutique' ? 'noopener' : null
       })),
       ig: ig, igHref: 'https://www.instagram.com/' + ig + '/',
       menuOpen: !!(this.state && this.state.menu),
