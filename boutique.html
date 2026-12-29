@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boutique — Tirages d’art, Raphaël Doucet</title>
+<title>Boutique en préparation — Raphaël Doucet</title>
 <meta name="description" content="Tirages d’art de Raphaël Doucet, photographe à Gourin (Bretagne) : paysages et architecture, sans cadre ou en cadre bois, à commander en ligne.">
 <link rel="icon" href="icones/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="theme-color" content="#F3F1EC">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://raphaeldoucet.fr/boutique.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raphaël Doucet — Photographe et vidéaste">
@@ -209,6 +210,60 @@ body{margin:0}
 .bp-go{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#151514}
 @media (max-width:520px){.pm-act{width:100%;margin-left:0}.pm-a.fl{flex:1}}
 @media (prefers-reduced-motion:reduce){.fl-i,.as i,.qs button{transition:none}.qs-n{animation:none}}
+/* Panier */
+.pm-a.fl{border:0;font:inherit;cursor:pointer;color:inherit}
+/* Boutique en préparation : page floutée */
+.bq-flou{filter:blur(14px);opacity:.55;pointer-events:none;user-select:none;-webkit-user-select:none}
+.bq-prep{position:fixed;inset:64px 0 0 0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(244,241,234,.35)}
+.bq-prep-c{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:520px;padding:clamp(28px,4vw,44px);background:#F4F1EA;border:1px solid #D8D3C9;box-shadow:0 20px 60px rgba(21,21,20,.12)}
+.bq-prep-t{margin:0;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1}
+.bq-prep-t em{color:#5F5B54}
+.bq-prep-c p{margin:0;font-size:16px;line-height:1.55;color:#3E3B36}
+.bq-prep-c .pm-a{margin-top:6px}
+.cartb{position:fixed;z-index:45;top:78px;right:clamp(12px,3vw,40px);display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px;border:1px solid #151514;background:#F4F1EA;color:#151514;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(21,21,20,.12);transition:background .25s,color .25s}
+.cartb:hover{background:#151514;color:#F4F1EA}
+.cartb:focus-visible{outline:2px solid #151514;outline-offset:3px}
+.cartb svg{width:18px;height:18px;flex:none}
+.cartb-n{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;background:#C8A96A;color:#151514;font-size:12px;font-variant-numeric:tabular-nums;animation:cbPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cbPop{from{transform:scale(.3)}to{transform:none}}
+.cart{position:fixed;inset:0;z-index:90}
+.cart-bg{position:absolute;inset:0;margin:0;padding:0;border:0;background:rgba(21,21,20,.5);cursor:pointer;animation:cartFade .25s}
+.cart-p{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:min(440px,100%);background:#F4F1EA;color:#151514;box-shadow:-12px 0 40px rgba(0,0,0,.18);animation:cartIn .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes cartIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes cartFade{from{opacity:0}to{opacity:1}}
+.cart-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid #D8D3C9}
+.cart-t{margin:0;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-size:32px;font-weight:400;line-height:1}
+.pm-x.cart-x{position:static;flex:none}
+.cart-l{flex:1;overflow:auto;margin:0;padding:4px 20px;list-style:none}
+.cl{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid #D8D3C9}
+.cl-i{display:block;width:76px;height:76px;object-fit:cover;background:#EAE5DB}
+.cl-b{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cl-t{font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-size:21px;line-height:1.1}
+.cl-o{font-size:13px;color:#5F5B54}
+.cl-r{display:flex;align-items:center;gap:14px;margin-top:8px}
+.qs.sm{height:36px;padding:0 4px}
+.qs.sm button{width:26px;height:26px;font-size:15px}
+.qs.sm .qs-n{min-width:24px;font-size:13px;animation:none}
+.cl-x{margin:0;padding:0;border:0;background:none;font:inherit;font-size:13px;color:#5F5B54;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cl-x:hover{color:#151514}
+.cl-p{text-align:right;font-size:15px;white-space:nowrap}
+.cl-p small{display:block;margin-top:4px;font-size:12px;color:#5F5B54}
+.cart-f{display:flex;flex-direction:column;gap:12px;padding:18px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid #151514}
+.cart-tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cart-tv{font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-size:38px;line-height:1}
+.cart-n{margin:0;font-size:12px;line-height:1.5;color:#5F5B54}
+.pm-a.cart-go{width:100%;border:0;font:inherit;font-size:15px;cursor:pointer}
+.pm-a.cart-go:disabled{opacity:.6;cursor:wait}
+.cart-err{margin:0;font-size:13px;color:#9B2C2C}
+.cart-vide{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:36px 20px}
+.cart-vide p{margin:0;color:#5F5B54}
+.cart-vide .pm-a{border:0;font:inherit;cursor:pointer}
+.merci{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 28px;padding:16px 18px;background:#14241C;color:#F5F1E8;font-size:15px;line-height:1.5}
+.merci p{margin:0}
+.merci b{color:#C8A96A;font-weight:500}
+.merci button{flex:none;margin:0;padding:0 4px;border:0;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+@media (max-width:700px){.cartb{top:auto;bottom:16px;right:16px}}
+@media (prefers-reduced-motion:reduce){.cart-p,.cart-bg,.cartb-n{animation:none}}
 .pm-n{margin:0;font-size:13px;line-height:1.5;color:#5F5B54}
 @media (max-width:860px){.pm{padding:0;align-items:stretch}.pm-box{grid-template-columns:1fr;max-height:none;height:100%}.pm-v .room{width:100%}}
 
@@ -235,8 +290,9 @@ body{margin:0}
 <div style="position: sticky; top: 0; z-index: 40">
 <dc-import name="SiteNav" current="boutique" hint-size="100%,64px"></dc-import>
 </div>
-<main class="page-main">
+<main class="page-main bq-flou" inert aria-hidden="true">
 <div class="bq">
+<sc-if value="{{ merci }}" hint-placeholder-val="{{ false }}"><div class="merci" role="status"><p><b>Merci pour votre commande !</b> Vous recevez la confirmation par e-mail. Votre tirage est imprimé puis expédié sous 7 à 10 jours ouvrés.</p><button type="button" onClick="{{ closeMerci }}" aria-label="Fermer"><span aria-hidden="true">×</span></button></div></sc-if>
 
 <header class="bq-head">
 <div class="bq-head-l">
@@ -339,11 +395,36 @@ body{margin:0}
 <span class="pm-p">{{ sel.total }}<small class="pm-q">{{ sel.unit }}</small></span>
 <div class="pm-act">
 <sc-if value="{{ sel.showQty }}" hint-placeholder-val="{{ true }}"><div class="qs" role="group" aria-label="Quantité"><button type="button" class="qs-m" onClick="{{ sel.minus }}" disabled="{{ sel.atMin }}" aria-label="Retirer un tirage">−</button><sc-for list="{{ sel.qtyKey }}" as="q" hint-placeholder-count="1"><span class="qs-n" aria-live="polite">{{ q.n }}</span></sc-for><button type="button" class="qs-p" onClick="{{ sel.plus }}" disabled="{{ sel.atMax }}" aria-label="Ajouter un tirage">+</button></div></sc-if>
-<a class="pm-a fl" href="{{ sel.href }}" target="{{ sel.target }}" rel="noopener" onClick="{{ sel.go }}"><span class="fl-i"><span class="fl-f">{{ sel.cta }} <span class="as" aria-hidden="true"><i>→</i><i>→</i></span></span><span class="fl-b" aria-hidden="true">Merci !</span></span></a>
+<button type="button" class="pm-a fl" onClick="{{ sel.add }}"><span class="fl-i"><span class="fl-f">Ajouter au panier <span class="as" aria-hidden="true"><i>→</i><i>→</i></span></span><span class="fl-b" aria-hidden="true">Ajouté !</span></span></button>
 </div>
 </div>
 <p class="pm-n">Papier Fuji Crystal DP II. Livraison incluse en France métropolitaine. TVA non applicable, art. 293 B du CGI.</p>
 </div>
+</div>
+</div>
+</sc-if>
+
+<!-- Panier -->
+<sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+<div class="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t">
+<button type="button" class="cart-bg" onClick="{{ closeCart }}" aria-label="Fermer le panier" tabindex="-1"></button>
+<div class="cart-p">
+<div class="cart-h"><h2 class="cart-t" id="cart-t">Votre panier</h2><button type="button" class="pm-x cart-x" onClick="{{ closeCart }}" aria-label="Fermer le panier"><span aria-hidden="true">×</span></button></div>
+<sc-if value="{{ vide }}" hint-placeholder-val="{{ false }}"><div class="cart-vide"><p>Votre panier est vide.</p><button type="button" class="pm-a" onClick="{{ closeCart }}">Voir les tirages</button></div></sc-if>
+<sc-if value="{{ hasLignes }}" hint-placeholder-val="{{ true }}">
+<ul class="cart-l">
+<sc-for list="{{ lignes }}" as="l" hint-placeholder-count="2">
+<li class="cl"><img class="cl-i" src="{{ l.img }}" alt="" loading="lazy" decoding="async"><div class="cl-b"><span class="cl-t">{{ l.titre }}</span><span class="cl-o">{{ l.info }}</span><div class="cl-r"><div class="qs sm" role="group" aria-label="Quantité"><button type="button" class="qs-m" onClick="{{ l.minus }}" disabled="{{ l.atMin }}" aria-label="Retirer un exemplaire">−</button><span class="qs-n">{{ l.qty }}</span><button type="button" class="qs-p" onClick="{{ l.plus }}" disabled="{{ l.atMax }}" aria-label="Ajouter un exemplaire">+</button></div><button type="button" class="cl-x" onClick="{{ l.retirer }}">Retirer</button></div></div><span class="cl-p">{{ l.prix }}<small>{{ l.unit }}</small></span></li>
+</sc-for>
+</ul>
+<div class="cart-f">
+<div class="cart-tot"><span>Total</span><span class="cart-tv">{{ totalPanier }}</span></div>
+<p class="cart-n">Livraison incluse en France métropolitaine. TVA non applicable, art. 293 B du CGI.</p>
+<button type="button" class="pm-a cart-go" onClick="{{ payer }}" disabled="{{ paying }}">{{ payLabel }} <span class="as" aria-hidden="true"><i>→</i><i>→</i></span></button>
+<p class="cart-n">{{ payNote }}</p>
+<sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><p class="cart-err" role="alert">{{ payErr }}</p></sc-if>
+</div>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -367,15 +448,25 @@ body{margin:0}
 
 </div>
 </main>
+<div class="bq-prep" role="region" aria-labelledby="bq-prep-t">
+<div class="bq-prep-c">
+<span class="bq-k"><b>05</b>Boutique</span>
+<h1 class="bq-prep-t" id="bq-prep-t">En cours de <em>préparation.</em></h1>
+<p>Les premiers tirages d’art arrivent bientôt : paysages, faune sauvage, architecture et lumières de Bretagne et d’ailleurs.</p>
+<p>Envie d’un tirage dès maintenant ? Écrivez-moi.</p>
+<a class="pm-a" href="contact.html">Me contacter <span class="as" aria-hidden="true"><i>→</i><i>→</i></span></a>
+</div>
+</div>
 <dc-import name="SiteFooter" hint-size="100%,180px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
 /* =====================================================================
    BOUTIQUE — à compléter par Raphaël
-   Liens de paiement Stripe : coller chaque lien « https://buy.stripe.com/… »
-   dans STRIPE_TIRAGES (un lien par finition et par format). Tant qu’un lien
-   est vide, le bouton ouvre la page Contact avec la demande pré-remplie.
+   Panier + paiement : les clients ajoutent leurs tirages au panier, puis paient
+   sur la page Stripe. PAIEMENT_URL = adresse du petit serveur de paiement
+   (Cloudflare Worker, fichier paiement-worker.js). Tant qu’elle est vide, le
+   panier s’envoie par la page Contact, avec la commande pré-remplie.
    ===================================================================== */
 const TIRAGES = [
   /* marge : marge blanche (en mm) entre le cadre et la photo, de 2 à 5 selon la photo */
@@ -403,26 +494,67 @@ const FORMATS = [
    cmParPourcent : combien de % de la largeur de l'image représente 1 cm réel ;
    x / y : point d'accroche (milieu bas du cadre), en % de l'image. */
 const SALON = { img: '', imgSombre: '', pctParCm: 0, x: 50, y: 50 };
-/* Liens Stripe d'un tirage, par finition puis par format (dans l'ordre ci-dessus) :
-   { 'paysage-01': { sans: ['lien 40', 'lien 60', 'lien 90'], noir: [...], blanc: [...] } } */
-const STRIPE_TIRAGES = {};
+/* Adresse du serveur de paiement, par ex. 'https://paiement-raphael.workers.dev' (vide = commande par la page Contact) */
+const PAIEMENT_URL = '';
+const QTE_MAX = 10;
 const euro = (n) => n + ' €';
 class Component extends DCLogic {
   componentDidMount() {
     this._key = (e) => {
+      if (this.state && this.state.cartOpen) { if (e.key === 'Escape') this.setState({ cartOpen: false }); return; }
       if (!(this.state && this.state.sel)) return;
       if (e.key === 'Escape') this.setState({ sel: null });
       else if (e.key === 'ArrowRight' && this._go) this._go(this._idx + 1);
       else if (e.key === 'ArrowLeft' && this._go) this._go(this._idx - 1);
     };
     document.addEventListener('keydown', this._key);
+    /* Panier gardé dans le navigateur, et partagé entre les onglets */
+    this._store = (e) => { if (e.key === 'rd-panier') this.setState({ panier: this.lirePanier() }); };
+    window.addEventListener('storage', this._store);
+    const etat = { panier: this.lirePanier() };
+    if (/[?&]merci=1/.test(window.location.search || '')) {
+      etat.panier = []; etat.merci = true;
+      try { localStorage.removeItem('rd-panier'); history.replaceState(null, '', window.location.pathname); } catch (e) {}
+    }
+    this.setState(etat);
   }
-  componentWillUnmount() { document.removeEventListener('keydown', this._key); document.documentElement.style.overflow = ''; }
+  componentWillUnmount() { document.removeEventListener('keydown', this._key); window.removeEventListener('storage', this._store); document.documentElement.style.overflow = ''; }
   componentDidUpdate() {
-    const open = !!(this.state && this.state.sel);
+    const st = this.state || {};
+    const open = !!(st.sel || st.cartOpen);
     document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open && !this._wasOpen) { setTimeout(() => { const b = document.querySelector('.pm-x'); if (b) b.focus(); }, 30); }
-    this._wasOpen = open;
+    if (st.sel && !this._wasOpen) { setTimeout(() => { const b = document.querySelector('.pm-x'); if (b) b.focus(); }, 30); }
+    if (st.cartOpen && !this._cartWas) { setTimeout(() => { const b = document.querySelector('.cart-x'); if (b) b.focus(); }, 30); }
+    if (!st.cartOpen && this._cartWas) { const b = document.querySelector('.cartb'); if (b) b.focus(); }
+    this._wasOpen = !!st.sel; this._cartWas = !!st.cartOpen;
+  }
+  /* Panier : [{ photo, cadre, fmt, qty }] */
+  lirePanier() {
+    let v = [];
+    try { v = JSON.parse(localStorage.getItem('rd-panier') || '[]'); } catch (e) { v = []; }
+    if (!Array.isArray(v)) return [];
+    return v.filter((x) => x && TIRAGES.some((t) => t.photo === x.photo) && CADRES.some((c) => c.id === x.cadre) && FORMATS[x.fmt] && x.qty >= 1)
+      .map((x) => ({ photo: x.photo, cadre: x.cadre, fmt: x.fmt, qty: Math.min(QTE_MAX, Math.floor(x.qty)) }));
+  }
+  ecrirePanier(list) {
+    try { localStorage.setItem('rd-panier', JSON.stringify(list)); } catch (e) {}
+    this.setState({ panier: list, payErr: '' });
+  }
+  ajouter(it) {
+    const list = ((this.state && this.state.panier) || []).map((x) => Object.assign({}, x));
+    const ex = list.find((x) => x.photo === it.photo && x.cadre === it.cadre && x.fmt === it.fmt);
+    if (ex) ex.qty = Math.min(QTE_MAX, ex.qty + it.qty); else list.push(it);
+    this.ecrirePanier(list);
+  }
+  changerQte(i, d) {
+    const list = ((this.state && this.state.panier) || []).map((x) => Object.assign({}, x));
+    if (!list[i]) return;
+    list[i].qty = Math.min(QTE_MAX, Math.max(1, list[i].qty + d));
+    this.ecrirePanier(list);
+  }
+  retirer(i) {
+    const list = ((this.state && this.state.panier) || []).filter((x, k) => k !== i);
+    this.ecrirePanier(list);
   }
   /* Visionneuse : vues, position, glisser */
   carousel(hasFil) {
@@ -486,33 +618,18 @@ class Component extends DCLogic {
       const fi = st.fmt == null ? 1 : st.fmt;
       const f = FORMATS[fi];
       const cad = CADRES.find((c) => c.id === cadre) || CADRES[0];
-      const link = ((STRIPE_TIRAGES[cur.id] || {})[cadre] || [])[fi] || '';
       const prix = euro(prixDe(f, cadre));
-      const QMAX = 5;
-      const qty = link ? 1 : Math.min(QMAX, Math.max(1, st.qty || 1));
+      const QMAX = 10;
+      const qty = Math.min(QMAX, Math.max(1, st.qty || 1));
       const total = euro(prixDe(f, cadre) * qty);
-      const msg = (qty > 1 ? qty + ' × ' : '') + 'Tirage « ' + cur.titre + ' », ' + f.taille + ', ' + cad.label.toLowerCase() + ' (' + (qty > 1 ? qty + ' × ' + prix + ' = ' + total : prix) + ')';
-      /* Flip : le bouton se retourne (« Merci ! ») puis la page de commande ou de paiement s'ouvre */
-      const go = (e) => {
-        if (!link) pick(msg)();
-        const a = e && (e.currentTarget && e.currentTarget.href ? e.currentTarget : (e.target && e.target.closest ? e.target.closest('a') : null));
-        if (!a || !a.href) return;
-        if (e.preventDefault) e.preventDefault();
-        if (a.classList.contains('on')) return;
-        a.classList.add('on');
-        if (link) {
-          /* Paiement Stripe dans un nouvel onglet : la boutique reste ouverte derrière */
-          const w = window.open('', '_blank');
-          if (!w) { window.location.href = a.href; return; }
-          try { w.opener = null; } catch (err) {}
-          w.location.href = a.href;
-          const retour = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', retour); setTimeout(() => a.classList.remove('on'), 1600); } };
-          setTimeout(() => { if (document.visibilityState === 'visible') setTimeout(() => a.classList.remove('on'), 1600); else document.addEventListener('visibilitychange', retour); }, 300);
-          return;
-        }
+      /* Flip : le bouton se retourne (« Ajouté ! »), puis le panier s'ouvre */
+      const add = (e) => {
+        const a = e && e.currentTarget && e.currentTarget.classList ? e.currentTarget : (e && e.target && e.target.closest ? e.target.closest('button') : null);
+        if (a && a.classList.contains('on')) return;
+        if (a) a.classList.add('on');
         const calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setTimeout(() => { window.location.href = a.href; }, calme ? 0 : 720);
-        setTimeout(() => { a.classList.remove('on'); }, 2500);
+        const item = { photo: cur.id, cadre: cadre, fmt: fi, qty: qty };
+        setTimeout(() => { if (a) a.classList.remove('on'); this.ajouter(item); this.setState({ sel: null, cartOpen: true }); }, calme ? 0 : 800);
       };
       sel = Object.assign({}, cur, {
         vueCls: 'pm-v' + (st.vue === 'detail' ? ' detail' : st.vue === 'photo' ? ' photo' : '') + (ROOM ? ' real' : ''),
@@ -529,13 +646,51 @@ class Component extends DCLogic {
         cadreCls: cadre, artCls: 'f' + fi, mat: mat(TIRAGES.find((x) => x.photo === cur.id), fi, cadre), prix: prix,
         cadres: CADRES.map((c) => ({ id: c.id, label: c.label, on: c.id === cadre ? 'true' : 'false', pick: () => this.setState({ cadre: c.id }) })),
         formats: FORMATS.map((x, i) => ({ taille: x.taille, prix: euro(prixDe(x, cadre)), on: i === fi ? 'true' : 'false', pick: () => this.setState({ fmt: i }) })),
-        href: link || contact, target: link ? '_blank' : '_self', cta: link ? 'Acheter' : 'Commander', go: go,
+        add: add,
         total: total, unit: qty > 1 ? qty + ' × ' + prix : '',
-        showQty: !link, qtyKey: [{ n: qty, key: 'q' + qty }], atMin: qty <= 1, atMax: qty >= QMAX,
+        showQty: true, qtyKey: [{ n: qty, key: 'q' + qty }], atMin: qty <= 1, atMax: qty >= QMAX,
         minus: () => this.setState({ qty: Math.max(1, qty - 1) }), plus: () => this.setState({ qty: Math.min(QMAX, qty + 1) })
       });
     }
+    /* Panier */
+    const panier = st.panier || [];
+    let nb = 0, somme = 0;
+    const lignes = panier.map((it, i) => {
+      const t = TIRAGES.find((x) => x.photo === it.photo) || {};
+      const p = photos[it.photo] || {};
+      const f = FORMATS[it.fmt];
+      const c = CADRES.find((x) => x.id === it.cadre) || CADRES[0];
+      const pu = prixDe(f, it.cadre);
+      nb += it.qty; somme += pu * it.qty;
+      return {
+        key: it.photo + '|' + it.cadre + '|' + it.fmt, titre: t.titre, img: t.img || p.fichier || '',
+        info: f.taille + ' · ' + c.label.toLowerCase(), qty: it.qty,
+        prix: euro(pu * it.qty), unit: it.qty > 1 ? it.qty + ' × ' + euro(pu) : '',
+        atMin: it.qty <= 1, atMax: it.qty >= QTE_MAX,
+        minus: () => this.changerQte(i, -1), plus: () => this.changerQte(i, 1), retirer: () => this.retirer(i),
+        ligneMsg: '- ' + (it.qty > 1 ? it.qty + ' × ' : '') + 'Tirage « ' + t.titre + ' », ' + f.taille + ', ' + c.label.toLowerCase() + ' : ' + euro(pu * it.qty)
+      };
+    });
+    const msgPanier = 'Bonjour, je souhaite commander :\n' + lignes.map((l) => l.ligneMsg).join('\n') + '\nTotal : ' + euro(somme) + ' (livraison incluse en France métropolitaine)';
+    const payer = () => {
+      if (!lignes.length || st.paying) return;
+      if (!PAIEMENT_URL) { pick(msgPanier)(); window.location.href = contact; return; }
+      this.setState({ paying: true, payErr: '' });
+      fetch(PAIEMENT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: panier }) })
+        .then((r) => r.json())
+        .then((d) => { if (d && d.url) window.location.href = d.url; else throw new Error('paiement'); })
+        .catch(() => this.setState({ paying: false, payErr: 'Le paiement n’a pas pu démarrer. Réessayez, ou écrivez-moi.' }));
+    };
     return {
+      cartOpen: !!st.cartOpen, openCart: () => this.setState({ cartOpen: true, sel: null }), closeCart: () => this.setState({ cartOpen: false }),
+      cartLbl: nb ? 'Panier, ' + nb + (nb > 1 ? ' tirages' : ' tirage') : 'Panier vide',
+      hasCount: nb > 0, countKey: [{ n: nb, key: 'c' + nb }],
+      lignes: lignes, hasLignes: lignes.length > 0, vide: lignes.length === 0, totalPanier: euro(somme),
+      payer: payer, paying: !!st.paying,
+      payLabel: PAIEMENT_URL ? (st.paying ? 'Ouverture du paiement…' : 'Payer ' + euro(somme)) : 'Envoyer ma commande',
+      payNote: PAIEMENT_URL ? 'Paiement sécurisé par carte, Apple Pay ou Google Pay, sur la page Stripe.' : 'Je vous réponds sous 24 h avec le lien de paiement sécurisé.',
+      payErr: st.payErr || '', hasErr: !!st.payErr,
+      merci: !!st.merci, closeMerci: () => this.setState({ merci: false }),
       sel: sel, hasSel: !!cur, close: () => this.setState({ sel: null }),
       tirages: tirages, nTirages: tirages.length + (tirages.length > 1 ? ' tirages' : ' tirage'), tCls: tirages.length <= 2 ? 'tgrid two' : 'tgrid',
       email: (D.site || {}).email || 'raphael1doucet56@gmail.com'

@@ -411,6 +411,35 @@
     "Photo à importer": "Photo to import",
     "Boutique": "Shop",
     "Une fenêtre": "A window",
+    "En cours de": "Coming",
+    "préparation.": "soon.",
+    "Les premiers tirages d’art arrivent bientôt : paysages, faune sauvage, architecture et lumières de Bretagne et d’ailleurs.": "The first fine art prints are coming soon: landscapes, wildlife, architecture and light from Brittany and beyond.",
+    "Envie d’un tirage dès maintenant ? Écrivez-moi.": "Want a print right now? Write to me.",
+    "La boutique est en cours de préparation. Les premiers tirages d’art arrivent bientôt : paysages, faune sauvage, architecture et lumières de Bretagne et d’ailleurs.": "The shop is being prepared. The first fine art prints are coming soon: landscapes, wildlife, architecture and light from Brittany and beyond.",
+    "Envie d’un tirage dès maintenant ? Écrivez-moi, je vous réponds avec les formats et les prix.": "Want a print right now? Write to me and I will reply with sizes and prices.",
+    "Me contacter": "Contact me",
+    "Contact": "Contact",
+    "Boutique en préparation — Raphaël Doucet": "Shop coming soon — Raphaël Doucet",
+    "Ajouter au panier": "Add to cart",
+    "Ajouté !": "Added!",
+    "Panier": "Cart",
+    "Panier vide": "Empty cart",
+    "Votre panier": "Your cart",
+    "Votre panier est vide.": "Your cart is empty.",
+    "Voir les tirages": "View the prints",
+    "Retirer": "Remove",
+    "Total": "Total",
+    "Fermer le panier": "Close cart",
+    "Retirer un exemplaire": "Remove one",
+    "Ajouter un exemplaire": "Add one",
+    "Livraison incluse en France métropolitaine. TVA non applicable, art. 293 B du CGI.": "Delivery included within mainland France. VAT not applicable, art. 293 B of the French tax code.",
+    "Envoyer ma commande": "Send my order",
+    "Je vous réponds sous 24 h avec le lien de paiement sécurisé.": "I reply within 24 hours with a secure payment link.",
+    "Paiement sécurisé par carte, Apple Pay ou Google Pay, sur la page Stripe.": "Secure payment by card, Apple Pay or Google Pay, on the Stripe page.",
+    "Ouverture du paiement…": "Opening payment…",
+    "Le paiement n’a pas pu démarrer. Réessayez, ou écrivez-moi.": "The payment could not start. Please try again, or write to me.",
+    "Merci pour votre commande !": "Thank you for your order!",
+    "Vous recevez la confirmation par e-mail. Votre tirage est imprimé puis expédié sous 7 à 10 jours ouvrés.": "You will receive the confirmation by email. Your print is made to order and shipped within 7 to 10 working days.",
     "Voir le tirage": "View the print",
     "Merci !": "Thank you!",
     "Quantité": "Quantity",
@@ -631,6 +660,8 @@
     if ((m = /^Lire la vidéo « (.+) »$/.exec(s))) return 'Play “' + tr(m[1]) + '”';
     if ((m = /^(\d+) tirages?$/.exec(s))) return m[1] + (m[1] === '1' ? ' print' : ' prints');
     if ((m = /^À partir de (.+)$/.exec(s))) return 'From ' + m[1];
+    if ((m = /^Payer (.+)$/.exec(s))) return 'Pay ' + m[1];
+    if ((m = /^Panier, (\d+) tirages?$/.exec(s))) return 'Cart, ' + m[1] + (m[1] === '1' ? ' print' : ' prints');
     if (s === 'Détail · tirage sans cadre') return 'Detail · unframed print';
     if ((m = /^Détail · cadre bois (noir|blanc), marge blanche (\d) mm$/.exec(s))) return 'Detail · ' + (m[1] === 'noir' ? 'black' : 'white') + ' wood frame, ' + m[2] + ' mm white margin';
     if ((m = /^Voir le tirage « (.+) »$/.exec(s))) return 'View the print “' + tr(m[1]) + '”';
