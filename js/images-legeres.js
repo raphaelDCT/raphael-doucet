@@ -23,3 +23,11 @@
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   scan(document);
 })();
+
+/* Écrans de secours animés (photo indisponible, page qui ne s'affiche pas, connexion perdue) */
+(function () {
+  window.__rdImgErr = window.__rdImgErr || [];
+  window.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && Array.isArray(window.__rdImgErr)) window.__rdImgErr.push(t); }, true);
+  var s = document.createElement('script'); s.src = 'js/secours.js'; s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
