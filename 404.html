@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable — Raphaël Doucet</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icones/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icones/favicon-32.png">
+<link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#F4F1EA;color:#151514;font-family:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit}
+.e-top{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(20px,4.6vw,60px);border-bottom:1px solid #D8D3C9}
+.e-logo{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+.e-lang{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:#5F5B54;background:none;border:0;cursor:pointer;padding:6px 0}
+.e-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,96px);padding:clamp(40px,8vh,96px) clamp(20px,4.6vw,60px);max-width:1240px;width:100%;margin:0 auto}
+.e-k{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5F5B54;display:flex;gap:12px}
+.e-k b{color:#151514;font-weight:500}
+.e-t{margin:18px 0 0;font-family:'Instrument Serif','Times New Roman',Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,88px);line-height:.98;letter-spacing:-.01em}
+.e-t em{color:#5F5B54}
+.e-p{margin:22px 0 0;max-width:440px;font-size:17px;line-height:1.55;color:#3E3B36}
+.e-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.e-b{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border:1px solid #151514;text-decoration:none;font-size:15px;transition:background .25s,color .25s}
+.e-b.plein{background:#151514;color:#F4F1EA}
+.e-b:hover{background:#151514;color:#F4F1EA}
+.e-b.plein:hover{background:#3E3B36}
+.e-b .fl{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.e-b:hover .fl{transform:translateX(4px)}
+/* Viseur */
+.e-vis{position:relative;aspect-ratio:3/2;width:100%;border:1px solid #D8D3C9;background:#EDE9E0;overflow:hidden}
+.e-vis svg{position:absolute;inset:0;width:100%;height:100%}
+.e-coin{position:absolute;width:22px;height:22px;border-color:#151514;border-style:solid;border-width:0}
+.e-coin.a{top:14px;left:14px;border-top-width:1.5px;border-left-width:1.5px}
+.e-coin.b{top:14px;right:14px;border-top-width:1.5px;border-right-width:1.5px}
+.e-coin.c{bottom:14px;left:14px;border-bottom-width:1.5px;border-left-width:1.5px}
+.e-coin.d{bottom:14px;right:14px;border-bottom-width:1.5px;border-right-width:1.5px}
+.e-info{position:absolute;left:48px;right:48px;bottom:19px;display:flex;justify-content:space-between;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;color:#5F5B54;text-transform:uppercase}
+.e-rec{display:inline-flex;align-items:center;gap:7px}
+.e-rec i{width:7px;height:7px;border-radius:50%;background:#B4442E;animation:eClig 1.4s steps(1) infinite}
+.e-af{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);animation:eFocus 3.2s cubic-bezier(.6,0,.3,1) infinite}
+.e-af{background:linear-gradient(#151514,#151514) left top/20% 1.5px no-repeat,linear-gradient(#151514,#151514) left top/1.5px 20% no-repeat,linear-gradient(#151514,#151514) right top/20% 1.5px no-repeat,linear-gradient(#151514,#151514) right top/1.5px 20% no-repeat,linear-gradient(#151514,#151514) left bottom/20% 1.5px no-repeat,linear-gradient(#151514,#151514) left bottom/1.5px 20% no-repeat,linear-gradient(#151514,#151514) right bottom/20% 1.5px no-repeat,linear-gradient(#151514,#151514) right bottom/1.5px 20% no-repeat}
+.e-n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Instrument Serif',Georgia,serif;font-size:clamp(64px,9vw,128px);line-height:1;letter-spacing:.02em;color:#151514;animation:eFlou 3.2s cubic-bezier(.6,0,.3,1) infinite;white-space:nowrap}
+.e-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:eFlash 3.2s linear infinite}
+.e-lames{transform-origin:50% 50%;animation:eTourne 24s linear infinite}
+@keyframes eFocus{0%,15%{transform:translate(-50%,-50%) scale(1.35);opacity:.5}45%{transform:translate(-50%,-50%) scale(1);opacity:1}55%{transform:translate(-50%,-50%) scale(1.04)}62%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes eFlou{0%,15%{filter:blur(9px);opacity:.55}45%,100%{filter:blur(0);opacity:1}}
+@keyframes eFlash{0%,62%{opacity:0}64%{opacity:.85}74%,100%{opacity:0}}
+@keyframes eClig{0%{opacity:1}50%{opacity:0}}
+@keyframes eTourne{to{transform:rotate(360deg)}}
+/* Entrée */
+.e-txt>*{animation:eMonte .8s cubic-bezier(.2,.7,.2,1) both}
+.e-txt>:nth-child(2){animation-delay:.1s}.e-txt>:nth-child(3){animation-delay:.2s}.e-txt>:nth-child(4){animation-delay:.3s}
+.e-vis{animation:eMonte 1s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes eMonte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.e-pied{padding:22px clamp(20px,4.6vw,60px);border-top:1px solid #D8D3C9;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5F5B54;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:820px){.e-main{grid-template-columns:1fr}.e-vis{order:-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="e-top">
+  <a class="e-logo" href="/">Raphaël Doucet</a>
+  <button class="e-lang" type="button" id="e-lang" aria-label="Switch to English">EN</button>
+</header>
+<main class="e-main">
+  <div class="e-txt">
+    <div class="e-k"><b>404</b><span data-fr="Page introuvable" data-en="Page not found">Page introuvable</span></div>
+    <h1 class="e-t" data-fr="Cette page est sortie <em>du cadre.</em>" data-en="This page slipped <em>out of frame.</em>">Cette page est sortie <em>du cadre.</em></h1>
+    <p class="e-p" data-fr="Le lien est peut-être ancien, ou l’adresse contient une petite erreur. Le reste du site, lui, est bien là." data-en="The link may be old, or the address may contain a small typo. The rest of the site is right here.">Le lien est peut-être ancien, ou l’adresse contient une petite erreur. Le reste du site, lui, est bien là.</p>
+    <div class="e-btns">
+      <a class="e-b plein" href="/"><span data-fr="Retour à l’accueil" data-en="Back to home">Retour à l’accueil</span> <span class="fl" aria-hidden="true">→</span></a>
+      <a class="e-b" href="/portfolio.html">Portfolio</a>
+      <a class="e-b" href="/contact.html" data-fr="Me contacter" data-en="Contact me">Me contacter</a>
+    </div>
+  </div>
+  <div class="e-vis" aria-hidden="true">
+    <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+      <g class="e-lames" fill="none" stroke="#D8D3C9" stroke-width="1">
+        <circle cx="150" cy="100" r="150"/>
+        <circle cx="150" cy="100" r="110"/>
+        <path d="M150 -10 L245 155 M245 155 L55 155 M55 155 L150 -10"/>
+        <path d="M150 210 L55 45 M55 45 L245 45 M245 45 L150 210"/>
+      </g>
+      <g stroke="#CFC9BD" stroke-width=".6">
+        <line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/>
+        <line x1="0" y1="66.7" x2="300" y2="66.7"/><line x1="0" y1="133.3" x2="300" y2="133.3"/>
+      </g>
+    </svg>
+    <span class="e-coin a"></span><span class="e-coin b"></span><span class="e-coin c"></span><span class="e-coin d"></span>
+    <div class="e-af"></div>
+    <div class="e-n">404</div>
+    <div class="e-flash"></div>
+    <div class="e-info"><span class="e-rec"><i></i>ISO 404</span><span>f/4.04 · 1/404 s</span></div>
+  </div>
+</main>
+<footer class="e-pied"><span>Raphaël Doucet Photographie · Gourin, Bretagne</span><a href="/" style="text-decoration:none">raphaeldoucet.fr</a></footer>
+<script>
+(function(){
+  var b=document.getElementById('e-lang'),en=false;
+  try{en=localStorage.getItem('rd-lang')==='en'||(!localStorage.getItem('rd-lang')&&/^en/i.test(navigator.language||''))}catch(e){}
+  function pose(){document.documentElement.lang=en?'en':'fr';document.title=en?'Page not found — Raphaël Doucet':'Page introuvable — Raphaël Doucet';
+    document.querySelectorAll('[data-fr]').forEach(function(el){el.innerHTML=el.getAttribute(en?'data-en':'data-fr')});
+    b.textContent=en?'FR':'EN';b.setAttribute('aria-label',en?'Passer en français':'Switch to English')}
+  b.addEventListener('click',function(){en=!en;try{localStorage.setItem('rd-lang',en?'en':'fr')}catch(e){}pose()});
+  if(en)pose();
+})();
+</script>
+</body>
+</html>
